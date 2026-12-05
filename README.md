@@ -31,11 +31,11 @@ trimmed to its post-release days and summarized by:
 **Projection model.** A ridge regression (λ = 5, weights
 `base/(base+150)`, target clipped to ±3.5) fitted on the twelve public
 practice snapshots predicts `log(future30 / (30·base))`. The prediction
-is recalibrated (`1.6·ŷ + 0.1`, plus a small platform-drift offset) and
+is recalibrated (`1.6·ŷ + 0.05`, plus a small platform-drift offset) and
 converted to a breakout probability with a normal CDF on the log margin
 over the visits still needed, with σ growing for short histories and
 steep slopes. Hyperparameters were chosen by leave-one-snapshot-out
-cross-validation (total 9.29/12; 11 of 12 snapshots ≥ 0.4, 10 ≥ 0.6,
+cross-validation (total 9.32/12; 11 of 12 snapshots ≥ 0.4, 10 ≥ 0.6,
 all three no-breakout weeks answered with an empty list).
 
 **Week-kind posterior and list length.** The platform drift — the

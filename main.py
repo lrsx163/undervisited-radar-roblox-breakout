@@ -52,8 +52,8 @@ W = [
     -0.025835,
 ]
 RECAL_A = 1.6        # recalibration scale on the ridge prediction
-RECAL_B = 0.1        # recalibration offset
-GAMMA = 0.3          # extra drift offset (times drift*10)
+RECAL_B = 0.05       # recalibration offset
+GAMMA = 0.2          # extra drift offset (times drift*10)
 C_OFF = 0.1          # log-margin offset in the probability CDF
 SIG_A, SIG_B, SIG_C = 0.5, 0.4, 0.3
 
@@ -362,6 +362,14 @@ def rank_snapshot(snapshot):
             continue
         scored.append((p, margin, gid))
     scored.sort(key=lambda z: (-z[0], -z[1], z[2]))
+    # Defensive: an id must never appear twice in the answer.
+    seen = set()
+    unique = []
+    for s in scored:
+        if s[2] not in seen:
+            seen.add(s[2])
+            unique.append(s)
+    scored = unique
     ps = [s[0] for s in scored]
     T = breakout_count_dist(drift, se, sum(ps))
     k = choose_k(ps, T)
