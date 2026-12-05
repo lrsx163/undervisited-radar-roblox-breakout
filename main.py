@@ -316,8 +316,10 @@ def main(argv):
     if len(argv) >= 3:
         process_file(argv[1], argv[2])
         return 0
-    in_dir = "/input"
-    out_dir = "/output"
+    # The grader mounts the case at /input and collects /output; the local
+    # process driver stands in for those mounts with environment variables.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     names = []
     if os.path.isdir(in_dir):
         names = sorted(name for name in os.listdir(in_dir) if name.endswith(".in"))
