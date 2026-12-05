@@ -429,7 +429,7 @@ def rank_snapshot(snapshot):
 
 def process_file(in_path, out_path):
     try:
-        with open(in_path, "r", encoding="utf-8") as fh:
+        with open(in_path, "r", encoding="utf-8-sig") as fh:
             snapshot = json.load(fh)
         ranked = rank_snapshot(snapshot)
     except Exception:
